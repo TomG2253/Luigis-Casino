@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gameLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- BOARD ADVERSAIRE -->
+    <FrameLayout
+        android:id="@+id/boardOpponent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/luigi_board">
+
+        <ImageView
+            android:id="@+id/imageRuleHandOrder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start|top"
+            android:layout_margin="4dp"
+            android:scaleType="fitStart"
+            android:src="@drawable/luigi_rule_hand_order" />
+
+        <ImageView
+            android:id="@+id/imageRuleCardOrder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start|bottom"
+            android:layout_margin="4dp"
+            android:scaleType="fitStart"
+            android:src="@drawable/luigi_rule_card_order" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textOpponentPseudo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Adversaire"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/imageOpponentBlind"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/luigi_blind"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/luigi_coin" />
+
+                <TextView
+                    android:id="@+id/textOpponentCoins"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="10"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutOpponentStars"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/luigi_star" />
+
+                <TextView
+                    android:id="@+id/textOpponentStars"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:text="0"
+                    android:textColor="#FFD700"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/showdownOpponentLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="200dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/imageOpponentResult"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
+                android:layout_marginBottom="4dp" />
+
+            <ImageView
+                android:id="@+id/imageOpponentHand"
+                android:layout_width="wrap_content"
+                android:layout_height="15dp"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/opponentCardsLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+
+            <ImageView android:id="@+id/oppCard0" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+            <ImageView android:id="@+id/oppCard1" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+            <ImageView android:id="@+id/oppCard2" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+            <ImageView android:id="@+id/oppCard3" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+            <ImageView android:id="@+id/oppCard4" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- BANDEAU MISE FINALE -->
+    <LinearLayout
+        android:id="@+id/betBannerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:background="#EE111111"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/textRoundBet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Manche 1"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/betAmountLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/textBetFinal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:textColor="#FFD700"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginStart="3dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/luigi_coin" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- BANDEAU MILIEU -->
+    <LinearLayout
+        android:id="@+id/centerZone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:background="#CC000000"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="6dp">
+
+        <TextView
+            android:id="@+id/textGameStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="En attente..."
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/textTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="⏱ 30s"
+            android:textColor="#FFD700"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <SeekBar
+            android:id="@+id/seekBarBet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:progress="50"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/textBetAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="2dp"
+            android:textAlignment="center"
+            android:textColor="#FFD700"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/buttonReady"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="✅ PRÊT"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/buttonReveal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="👁 Révéler"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/buttonSwap"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="🔄 Changer"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/buttonValidate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✔ Valider"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- DECK -->
+    <FrameLayout
+        android:id="@+id/deckContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0"
+        android:minHeight="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:visibility="invisible">
+
+        <FrameLayout
+            android:id="@+id/deckInner"
+            android:layout_width="76dp"
+            android:layout_height="92dp"
+            android:layout_gravity="start|top"
+            android:layout_margin="8dp" />
+
+    </FrameLayout>
+
+    <!-- BOARD JOUEUR -->
+    <FrameLayout
+        android:id="@+id/boardPlayer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/luigi_board"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textPlayerPseudo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Toi"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/imagePlayerBlind"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/luigi_blind"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/luigi_coin" />
+
+                <TextView
+                    android:id="@+id/textPlayerCoins"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="10"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutPlayerStars"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/luigi_star" />
+
+                <TextView
+                    android:id="@+id/textPlayerStars"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:text="0"
+                    android:textColor="#FFD700"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/showdownPlayerLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="36dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/imagePlayerResult"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
+                android:layout_marginBottom="4dp" />
+
+            <ImageView
+                android:id="@+id/imagePlayerHand"
+                android:layout_width="wrap_content"
+                android:layout_height="15dp"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter" />
+
+        </LinearLayout>
+
+        <!-- Cartes joueur : clipChildren false pour la surélévation -->
+        <LinearLayout
+            android:id="@+id/playerCardsLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="horizontal"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <ImageView android:id="@+id/playerCard0" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+            <ImageView android:id="@+id/playerCard1" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+            <ImageView android:id="@+id/playerCard2" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+            <ImageView android:id="@+id/playerCard3" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+            <ImageView android:id="@+id/playerCard4" android:layout_width="60dp" android:layout_height="84dp" android:layout_margin="3dp" android:scaleType="fitXY" android:src="@drawable/luigi_card_verso" />
+
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/buttonQuit"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="8dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Quitter"
+            android:src="@android:drawable/ic_menu_close_clear_cancel" />
+
+    </FrameLayout>
+
+</LinearLayout>

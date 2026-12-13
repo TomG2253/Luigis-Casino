@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/backgroundImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/luigi_board"
+        android:scaleType="centerCrop"
+        android:contentDescription="@null" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000" />
+
+    <RelativeLayout
+        android:id="@+id/mainLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <!-- BARRE DU HAUT : "changer de pseudo" à gauche, pseudo affiché à droite -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_alignParentTop="true"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/textChangePseudo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="changer de pseudo"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:padding="8dp"
+                android:textSize="16sp"
+                android:shadowColor="#000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+
+            <TextView
+                android:id="@+id/textViewPseudo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="pseudo"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:padding="8dp"
+                android:textSize="16sp"
+                android:shadowColor="#000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+
+        </LinearLayout>
+
+        <!-- CROIX QUITTER en haut à gauche, sous la barre -->
+        <Button
+            android:id="@+id/buttonLeave"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_below="@id/topBar"
+            android:layout_marginTop="4dp"
+            android:text="✕"
+            android:textSize="20sp"
+            android:visibility="invisible" />
+
+
+        <!-- CONTENU CENTRAL : HOST, code + REJOINDRE, statut -->
+        <LinearLayout
+            android:id="@+id/centerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_below="@id/buttonLeave"
+            android:layout_above="@id/buttonStart"
+            android:gravity="center"
+            android:padding="16dp">
+
+            <Button
+                android:id="@+id/buttonRules"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RÈGLES"
+                android:textSize="18sp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Bouton HOST -->
+            <Button
+                android:id="@+id/buttonHost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="HOST"
+                android:textSize="18sp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Champ code room -->
+            <EditText
+                android:id="@+id/editTextRoomCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Code room (00000-99999)"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#DDDDDD"
+                android:inputType="number"
+                android:maxLength="5"
+                android:gravity="center"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Bouton REJOINDRE -->
+            <Button
+                android:id="@+id/buttonJoin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="REJOINDRE"
+                android:textSize="18sp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Zone de statut -->
+            <TextView
+                android:id="@+id/textViewStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Statut : en attente"
+                android:textColor="#FFFFFF"
+                android:textAlignment="center"
+                android:textSize="14sp"
+                android:shadowColor="#000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+
+        </LinearLayout>
+
+        <!-- BOUTON LANCER LA PARTIE tout en bas -->
+        <Button
+            android:id="@+id/buttonStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="8dp"
+            android:text="LANCER LA PARTIE"
+            android:textSize="18sp"
+            android:visibility="invisible" />
+
+        <!-- Champ pseudo caché (utilisé en interne) -->
+        <EditText
+            android:id="@+id/editTextPseudo"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+    </RelativeLayout>
+
+</FrameLayout>
